@@ -1,0 +1,119 @@
+/* AfterParty design tokens
+   Palette: "golden hour" — warm black, sunset coral, mango, hot pink.
+   Every text colour below was checked for WCAG AA (4.5:1) against each surface it sits on. */
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #14100D;
+  --surface: #1E1915;
+  --surface-2: #29221D;
+  --surface-3: #352C26;
+  --line: #43382F;
+  --scrim: rgba(8, 5, 3, .72);
+
+  --text: #FBF3EC;
+  --text-2: #CDBDB0;
+  --text-3: #A69484;
+
+  --brand: #FF6B3D;          /* sunset coral: primary actions */
+  --brand-ink: #1A0B05;      /* text on brand fills */
+  --brand-soft: rgba(255, 107, 61, .16);
+  --hot: #FF5C93;            /* hot pink: likes, hearts */
+  --hot-soft: rgba(255, 92, 147, .16);
+  --sun: #FFC93C;            /* mango: highlights, badges */
+  --sun-ink: #241A00;
+  --sun-soft: rgba(255, 201, 60, .16);
+  --mint: #3DDC97;           /* success */
+  --mint-soft: rgba(61, 220, 151, .14);
+  --danger: #FF6B6B;
+  --danger-soft: rgba(255, 107, 107, .14);
+  --sky: #5CC8F0;
+
+  --ring: conic-gradient(from 200deg, #FFC93C, #FF6B3D, #FF5C93, #FFC93C);
+  --glow: radial-gradient(120% 80% at 50% 0%, rgba(255, 107, 61, .22), transparent 60%);
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, .4);
+  --shadow-2: 0 10px 30px rgba(0, 0, 0, .45);
+  --frame: #050403;
+  --desk: #0B0806;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #FFF7F0;
+  --surface: #FFFFFF;
+  --surface-2: #FBEADF;
+  --surface-3: #F4DCCB;
+  --line: #E8CDBA;
+  --scrim: rgba(40, 20, 10, .45);
+
+  --text: #1E130D;
+  --text-2: #584436;
+  --text-3: #735E50;
+
+  --brand: #B83C0B;
+  --brand-ink: #FFFFFF;
+  --brand-soft: rgba(184, 60, 11, .1);
+  --hot: #B0204F;
+  --hot-soft: rgba(176, 32, 79, .1);
+  --sun: #8A5A00;
+  --sun-ink: #FFFFFF;
+  --sun-soft: rgba(255, 190, 40, .22);
+  --mint: #0B6E46;
+  --mint-soft: rgba(11, 110, 70, .1);
+  --danger: #B52424;
+  --danger-soft: rgba(181, 36, 36, .09);
+  --sky: #075E85;
+
+  --ring: conic-gradient(from 200deg, #FFB800, #FF6B3D, #FF3D81, #FFB800);
+  --glow: radial-gradient(120% 80% at 50% 0%, rgba(255, 140, 80, .25), transparent 60%);
+  --shadow-1: 0 1px 2px rgba(60, 30, 10, .12);
+  --shadow-2: 0 10px 30px rgba(60, 30, 10, .18);
+  --frame: #1E130D;
+  --desk: #F3E4D8;
+}
+
+:root {
+  /* Type: Bricolage Grotesque for display, DM Sans for reading */
+  --font-display: "Bricolage Grotesque", "DM Sans", system-ui, sans-serif;
+  --font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --fs-xs: .75rem;    /* 12 */
+  --fs-sm: .8125rem;  /* 13 */
+  --fs-md: .9375rem;  /* 15 */
+  --fs-lg: 1.0625rem; /* 17 */
+  --fs-xl: 1.375rem;  /* 22 */
+  --fs-2xl: 1.75rem;  /* 28 */
+  --fs-3xl: 2.25rem;  /* 36 */
+
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-lg: 22px;
+  --r-xl: 28px;
+  --r-pill: 999px;
+
+  --tap: 44px;
+  --nav-h: 72px;
+
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+  --ease-spring: cubic-bezier(.34, 1.56, .64, 1);
+  --dur-1: 120ms;
+  --dur-2: 220ms;
+  --dur-3: 420ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-1: 0ms;
+    --dur-2: 0ms;
+    --dur-3: 0ms;
+  }
+}
