@@ -78,7 +78,7 @@ The controls panel has a one-click starting point for each.
 
 **Login:** invalid number, empty number, offline when sending, wrong OTP (shake + tries left), expired OTP, 30 s resend timer + resend link, 5 wrong tries locks for 30 s, auto-advance between boxes, backspace to previous box, paste or autofill a full code, return to the page you came from.
 
-**Home:** empty state for a new user, "You're invited" cards, live / locked-reveal story rings, past events.
+**Home:** empty state for a new user, "You're invited" cards, Live and locked-reveal stickers on event cards, past events.
 
 **Create event:** inline errors for type, name (empty or too short), date and venue; past-date note; venue search with no-match "use what I typed"; "Venue not decided yet"; optional theme; cover pick or mock upload; discard confirmation.
 
@@ -110,5 +110,5 @@ The controls panel has a one-click starting point for each.
 
 - **Type:** Bricolage Grotesque (display: chunky, a little irreverent) with DM Sans (body: compact, very legible at 13–15 px).
 - **Colour:** a "golden hour" palette. Warm black `#14100D` base, sunset coral `#FF6B3D` for primary actions, mango `#FFC93C` for stickers and highlights, hot pink `#FF5C93` for hearts and live states, mint for success. The light theme uses cream `#FFF7F0` with a deeper coral `#B83C0B`. Every text colour was checked against every surface it sits on for WCAG AA (4.5:1).
-- **Shape & motion:** pill buttons, 16–28 px radii, tilted sticker chips with an offset shadow when selected, conic-gradient story rings, spring easing on taps, shimmer on loading, confetti on reveal and payment.
+- **Shape & motion:** pill buttons, 16–28 px radii, tilted sticker chips with an offset shadow when selected, spring easing on taps, shimmer on loading, confetti on reveal and payment.
 - **Layout:** one primary action per screen, docked in the bottom third; 44 px minimum tap targets; bottom nav for Home, Camera, Album, Profile.

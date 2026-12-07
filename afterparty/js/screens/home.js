@@ -40,20 +40,9 @@
   }
   window.EventCard = eventCard;
 
-  function storyRow(events) {
-    const live = events.filter(e => !e.archived && (Store.status(e) === 'live' || Store.revealLocked(e) || Store.allPhotos(e.id).length));
-    return '<div class="stories" aria-label="Albums">' +
-      '<a class="story" href="#/create"><span class="ring seen"><div style="background:var(--surface-2)">' + icon('plus', 'style="width:26px;height:26px"') + '</div></span><small>New event</small></a>' +
-      live.slice(0, 6).map(e => {
-        const locked = Store.revealLocked(e);
-        const cls = locked ? 'locked' : (Store.status(e) === 'live' ? 'live' : (Store.status(e) === 'past' ? 'seen' : ''));
-        return '<a class="story" href="#/event/' + e.id + '/album" aria-label="' + esc(e.name) + (locked ? ', reveal locked' : '') + ' album"><span class="ring ' + cls + '"><div style="background:linear-gradient(160deg,hsl(' + e.cover.h1 + ' 80% 60%),hsl(' + e.cover.h2 + ' 75% 40%))">' + (locked ? '🔒' : e.cover.emoji) + '</div></span><small>' + esc(e.name.split(/['’ ]/)[0]) + '</small></a>';
-      }).join('') + '</div>';
-  }
-
   Screens.home = {
     nav: 'home', title: 'Home',
-    skeleton() { return UI.topbar({ back: false, title: '<span class="brandmark">after<span>party</span></span>' }) + '<div class="stories">' + '<div class="sk circle" style="width:70px;height:70px;flex:none"></div>'.repeat(4) + '</div>' + UI.skCards(2); },
+    skeleton() { return UI.topbar({ back: false, title: '<span class="brandmark">after<span>party</span></span>' }) + UI.skCards(2); },
     render() {
       const events = Store.myEvents();
       const top = UI.topbar({
@@ -73,7 +62,6 @@
       const past = events.filter(e => Store.status(e) === 'past');
       return top +
         '<div class="px"><h1 style="font-size:26px">Hey ' + esc(U.firstName(Store.me.name)) + ' 👋</h1><p class="muted">' + (upcoming.length ? 'You\'ve got ' + U.plural(upcoming.length, 'party', 'parties') + ' coming up.' : 'Nothing planned yet. Fix that?') + '</p></div>' +
-        '<div class="mt-3">' + storyRow(events) + '</div>' +
         (upcoming.length ? '<h2 class="section-title">Coming up <span class="count">' + upcoming.length + '</span></h2><div class="stack px">' + upcoming.map(eventCard).join('') + '</div>' : '') +
         (past.length ? '<h2 class="section-title">Past <span class="count">' + past.length + '</span></h2><div class="stack px">' + past.map(eventCard).join('') + '</div>' : '') +
         '<div style="height:70px"></div>' +
