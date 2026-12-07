@@ -40,11 +40,13 @@ State lives in one object (`Store.state`). Mock data is rebuilt from `MOCK.build
 | 2 | Phone login + OTP | `#/login` |
 | 3 | Home · My events (and empty state) | `#/home` |
 | 4 | Create event (5 steps) | `#/create` |
-| 5 | Event dashboard · Overview | `#/event/:id/overview` |
+| 5 | Event dashboard, host space 1 "Plan the event": Overview | `#/event/:id/overview` |
 | 5 | Guests | `#/event/:id/guests` |
-| 5/9 | Album | `#/event/:id/album` |
-| 5/11 | Recap | `#/event/:id/recap` |
-| 5/12 | Plan (Menu / Games / Decor / Prep) | `#/event/:id/plan?p=menu\|games\|decor\|prep` |
+| 12 | Place, time & run of show | `#/event/:id/schedule` |
+| 12 | Food & drinks menus | `#/event/:id/menu` |
+| 12 | Games · Gifts · Decor · To-dos | `#/event/:id/games`, `/gifts`, `/decor`, `/prep` |
+| 5/9 | Host space 2 "After party": Album | `#/event/:id/album` |
+| 5/11 | Recap & reel | `#/event/:id/recap` |
 | 6 | Invite design: AI-generated or upload your own, with preview | `#/event/:id/invite/design` |
 | 6 | Invite builder + WhatsApp sheet + QR | `#/event/:id/invite` |
 | 7 | Guest join | `#/join/:id` |
@@ -71,7 +73,7 @@ The controls panel has a one-click starting point for each.
 3. Guest: in the album, mark two of your photos "Only me", double-tap three to favourite, download a compressed copy.
 4. Guest: Download original → paywall → Wedding Pass → UPI → success → original saved.
 5. Host: Album → Set reveal → countdown → Reveal now (story unlock + confetti) → Recap → Make a reel → export with watermark → Remove watermark → pay.
-6. Planner: `#/planner` (trial ends in 3 days) → add three client events → open one → Plan tab: menu, games to timeline.
+6. Planner: `#/planner` (trial ends in 3 days) → add three client events → open one → Plan the event: schedule, food & drinks, games onto the schedule, gifts.
 7. Offline: turn on Offline mode → upload → items show "Will upload when you're back online" → turn it off → they upload.
 8. Logged out: open `#/join/evt_03` → Join → inline OTP sheet → back on the event.
 
@@ -79,7 +81,7 @@ The controls panel has a one-click starting point for each.
 
 **Login:** invalid number, empty number, offline when sending, wrong OTP (shake + tries left), expired OTP, 30 s resend timer + resend link, 5 wrong tries locks for 30 s, auto-advance between boxes, backspace to previous box, paste or autofill a full code, return to the page you came from.
 
-**Home:** empty state for a new user, "You're invited" cards, Live and locked-reveal stickers on event cards, past events.
+**Home:** empty state for a new user, events you host highlighted with two shortcuts (Plan the event and After party before the day; Reels & photos first once it's over), "You're invited" cards, Live and locked-reveal stickers on event cards, past events.
 
 **Create event:** inline errors for type, name (empty or too short), date and venue; past-date note; venue search with no-match "use what I typed"; "Venue not decided yet"; optional theme; cover pick or mock upload; discard confirmation.
 
@@ -97,7 +99,7 @@ The controls panel has a one-click starting point for each.
 
 **Recap & reel:** stats, top photographers, "Photos you took", "Tagged in" marked Coming soon, four layouts, four tracks, hashtag chips (toggle + add your own), 9:16 animated preview, watermark on free, under-5-photos warning, no-photos block, export failure + retry, cancel export.
 
-**Plan:** menu sections with add / remove (undo) and Veg / Jain / Vegan / Contains-nuts tags, games by six categories added to a timed timeline, decor ideas with swatches by theme, no-theme prompt, Before / During / After checklist with assignees, due times and overdue state, add task with validation.
+**Plan (host only, kept apart from album and recap):** place & time editing (moving the start time shifts the whole schedule, end after midnight), run of show seeded by event type with add / remove (undo), food menu (snacks, mains, desserts; Veg / Jain / Vegan / Contains-nuts) and drinks menu (mocktails, bar, hot drinks; Non-alcoholic / Alcoholic / Vegan), games by six categories added to the schedule, return gifts with quantity × cost budget, gifts received with thank-you tracking, decor ideas with swatches by theme, no-theme prompt, Before / During / After checklist with assignees, due times and overdue state, add task with validation.
 
 **Paywall:** three plans, UPI and card, success with confetti, failure with retry or another method, pending that resolves on its own (even if you close the sheet), cancel mid-checkout keeps the event on Free.
 

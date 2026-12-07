@@ -3,7 +3,10 @@
   const { icon } = UI;
   const esc = U.esc;
   const Tabs = window.Tabs = window.Tabs || {};
-  const HOST_TABS = [['overview', 'Overview'], ['guests', 'Guests'], ['album', 'Album'], ['recap', 'Recap'], ['plan', 'Plan']];
+  // Hosts get two separate spaces: planning the event, and the after-party memories (album, recap, reel)
+  const PLAN_TABS = [['overview', 'Overview'], ['guests', 'Guests'], ['schedule', 'Schedule'], ['menu', 'Food & drinks'], ['games', 'Games'], ['gifts', 'Gifts'], ['decor', 'Decor'], ['prep', 'To-dos']];
+  const AFTER_TABS = [['album', 'Album'], ['recap', 'Recap & reel']];
+  const HOST_TABS = PLAN_TABS.concat(AFTER_TABS);
   const GUEST_TABS = [['overview', 'Details'], ['album', 'Album'], ['recap', 'Recap']];
 
   function fmtPhone(p) { return p ? '+91 ' + p.slice(0, 5) + ' ' + p.slice(5) : ''; }
@@ -42,14 +45,20 @@
       if (!evt) return Screens.notFound.render({}, { what: 'event' });
       const host = Store.isHost(evt);
       if (!host && !Store.myGuest(evt)) { setTimeout(() => Router.go('/join/' + evt.id, true)); return ''; }
-      const tabs = host ? HOST_TABS : GUEST_TABS;
-      const tab = tabs.find(t => t[0] === p.tab) ? p.tab : 'overview';
+      if (p.tab === 'plan') { setTimeout(() => Router.go('/event/' + evt.id + '/' + (q.p === 'prep' ? 'prep' : q.p || 'schedule'), true)); return ''; }
+      const all = host ? HOST_TABS : GUEST_TABS;
+      const tab = all.find(t => t[0] === p.tab) ? p.tab : 'overview';
+      const group = AFTER_TABS.some(t => t[0] === tab) ? 'after' : 'plan';
+      const tabs = host ? (group === 'after' ? AFTER_TABS : PLAN_TABS) : GUEST_TABS;
       if (Store.state.lastEventId !== evt.id) Store.state.lastEventId = evt.id;
       const actions = host
         ? '<a class="icon-btn" href="#/event/' + evt.id + '/invite" aria-label="Invite guests">' + icon('share') + '</a>'
         : '<a class="icon-btn" href="#/event/' + evt.id + '/camera" aria-label="Add photos">' + icon('camera') + '</a>';
       return UI.topbar({ backHref: '#/home', title: esc(evt.name), sub: U.fmtDateTime(evt.date) + (Store.state.proto.viewAs === 'guest' ? ' · viewing as guest' : ''), actions }) +
-        '<nav class="tabs" aria-label="Event sections">' + tabs.map(([k, l]) => '<a href="#/event/' + evt.id + '/' + k + '"' + (k === tab ? ' aria-current="page"' : '') + '>' + l + '</a>').join('') + '</nav>' +
+        (host ? '<div class="px" style="padding-bottom:8px"><nav class="seg" aria-label="Event spaces">' +
+          '<a class="seg-link" href="#/event/' + evt.id + '/overview"' + (group === 'plan' ? ' aria-current="page"' : '') + '>🗓️ Plan the event</a>' +
+          '<a class="seg-link" href="#/event/' + evt.id + '/album"' + (group === 'after' ? ' aria-current="page"' : '') + '>📸 After party</a></nav></div>' : '') +
+        '<nav class="tabs" aria-label="' + (host ? (group === 'plan' ? 'Planning sections' : 'After party sections') : 'Event sections') + '">' + tabs.map(([k, l]) => '<a href="#/event/' + evt.id + '/' + k + '"' + (k === tab ? ' aria-current="page"' : '') + '>' + l + '</a>').join('') + '</nav>' +
         '<div id="tab-body">' + Tabs[tab].render(evt, q) + '</div>';
     },
     mount(root, p, q) {
@@ -145,7 +154,7 @@
         '</div>' + details +
         (!Store.isPaid(evt) ? '<div class="card tint"><div class="row-between"><div><b>Free plan</b><p class="small muted">' + total + ' of ' + MOCK.LIMITS.guests + ' guests · compressed downloads · watermark</p></div><button class="btn sm sun" data-action="ov-upgrade" data-id="' + evt.id + '">Upgrade</button></div>' +
           '<div class="progress mt-3" aria-hidden="true"><i style="width:' + Math.min(100, total / MOCK.LIMITS.guests * 100) + '%"></i></div></div>' : '') +
-        '<div class="row" style="gap:8px"><a class="card card-link grow center" href="#/event/' + evt.id + '/plan"><div style="font-size:26px">📝</div><b class="small">Plan</b></a><a class="card card-link grow center" href="#/event/' + evt.id + '/recap"><div style="font-size:26px">🎬</div><b class="small">Reel</b></a><a class="card card-link grow center" href="#/join/' + evt.id + '"><div style="font-size:26px">👀</div><b class="small">Guest view</b></a></div>' +
+        '<div class="row" style="gap:8px"><a class="card card-link grow center" href="#/event/' + evt.id + '/schedule"><div style="font-size:26px">🗓️</div><b class="small">Schedule</b></a><a class="card card-link grow center" href="#/event/' + evt.id + '/menu"><div style="font-size:26px">🍽️</div><b class="small">Food & drinks</b></a><a class="card card-link grow center" href="#/join/' + evt.id + '"><div style="font-size:26px">👀</div><b class="small">Guest view</b></a></div>' +
         '</div>';
     },
     mount(root, evt) {

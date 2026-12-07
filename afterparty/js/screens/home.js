@@ -28,7 +28,8 @@
     if (Store.revealLocked(evt)) stickers.push('<span class="sticker ghost">🔒 Reveal ' + U.relDays(evt.reveal.at).toLowerCase() + '</span>');
     if (evt.archived) stickers.push('<span class="sticker ghost">Archived</span>');
     const href = host ? '#/event/' + evt.id + '/overview' : (mine && mine.rsvp ? '#/event/' + evt.id + '/album' : '#/join/' + evt.id);
-    return '<a class="event-card' + (status === 'past' ? ' past' : '') + '" href="' + href + '">' +
+    const open = host ? '<div class="event-card hosting' + (status === 'past' ? ' past' : '') + '"><a class="card-link" href="' + href + '" aria-label="' + esc(evt.name) + ', event dashboard">' : '<a class="event-card' + (status === 'past' ? ' past' : '') + '" href="' + href + '">';
+    return open +
       '<div class="cover"><div class="ph" style="position:absolute;inset:0;--emoji:52px;--h1:' + evt.cover.h1 + ';--h2:' + evt.cover.h2 + '"><span class="em">' + evt.cover.emoji + '</span></div>' +
       '<div class="badge-row">' + stickers.join('') + '</div></div>' +
       '<div class="body"><h3>' + esc(evt.name) + '</h3>' +
@@ -36,7 +37,17 @@
       '<p class="small muted">' + (evt.venue ? esc(evt.venue.name) + ', ' + esc(evt.venue.area) : 'Venue to be decided') + '</p>' +
       '<div class="row-between mt-3"><div class="avatar-stack">' + going + '</div><span class="small muted">' +
       (host ? c.going + ' going · ' + Store.allPhotos(evt.id).length + ' photos' : (mine && mine.rsvp ? 'You: ' + ({ going: 'Going', maybe: 'Maybe', no: 'Can\'t make it' })[mine.rsvp] : 'Tap to RSVP')) +
-      '</span></div></div></a>';
+      '</span></div></div></a>' + (host ? hostActions(evt, status) + '</div>' : '');
+  }
+  // Hosts get two doors on every card: planning before the party, photos and reels after it.
+  function hostActions(evt, status) {
+    const base = '#/event/' + evt.id + '/';
+    const plan = ['🗓️ Plan the event', base + 'schedule'];
+    const after = status === 'past' ? ['🎬 Reels & photos', base + 'recap'] : status === 'live' ? ['📸 Live album', base + 'album'] : ['📸 After party', base + 'album'];
+    const [first, second] = status === 'upcoming' ? [plan, after] : [after, plan];
+    return '<div class="host-actions">' +
+      '<a class="btn sm" href="' + first[1] + '">' + first[0] + '</a>' +
+      '<a class="btn sm secondary" href="' + second[1] + '">' + second[0] + '</a></div>';
   }
   window.EventCard = eventCard;
 

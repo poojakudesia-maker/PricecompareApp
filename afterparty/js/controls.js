@@ -3,11 +3,11 @@
   const esc = U.esc;
   const SCREENS = [
     ['Start', [['/', 'Splash'], ['/welcome', 'Onboarding cards'], ['/login', 'Phone login + OTP'], ['/home', 'Home · My events'], ['/create', 'Create event wizard']]],
-    ['Host · Riya & Kabir\'s Wedding', [['/event/evt_01/overview', 'Overview'], ['/event/evt_01/guests', 'Guests'], ['/event/evt_01/album', 'Album'], ['/event/evt_01/recap', 'Recap'], ['/event/evt_01/plan', 'Plan · Menu'], ['/event/evt_01/plan?p=games', 'Plan · Games'], ['/event/evt_01/plan?p=decor', 'Plan · Decor'], ['/event/evt_01/plan?p=prep', 'Plan · Prep checklist'], ['/event/evt_01/invite/design', 'Invite design (AI / upload)'], ['/event/evt_01/invite', 'Invite & share'], ['/event/evt_01/reel', 'Reel generator']]],
+    ['Host · Riya & Kabir\'s Wedding', [['/event/evt_01/overview', 'Overview'], ['/event/evt_01/guests', 'Guests'], ['/event/evt_01/album', 'Album'], ['/event/evt_01/recap', 'Recap'], ['/event/evt_01/schedule', 'Plan · Place, time & schedule'], ['/event/evt_01/menu', 'Plan · Food & drinks'], ['/event/evt_01/games', 'Plan · Games'], ['/event/evt_01/gifts', 'Plan · Gifts'], ['/event/evt_01/decor', 'Plan · Decor'], ['/event/evt_01/prep', 'Plan · To-dos'], ['/event/evt_01/invite/design', 'Invite design (AI / upload)'], ['/event/evt_01/invite', 'Invite & share'], ['/event/evt_01/reel', 'Reel generator']]],
     ['Guest · Diwali Night (live)', [['/join/evt_03', 'Guest join (no RSVP yet)'], ['/event/evt_03/album', 'Album'], ['/event/evt_03/camera', 'Camera'], ['/event/evt_03/uploads', 'Upload progress'], ['/event/evt_03/photo/ph_050', 'Photo viewer'], ['/event/evt_03/photo/ph_068', 'Viewer · broken photo'], ['/event/evt_03/recap', 'Recap']]],
     ['Guest · other links', [['/join/evt_04', 'Join · already RSVPd'], ['/event/evt_04/album', 'Album · reveal locked'], ['/join/evt_02', 'Join · expired link'], ['/join/nope', 'Join · event not found']]],
     ['Past · Aanya turns 25', [['/event/evt_02/recap', 'Recap'], ['/event/evt_02/reel', 'Reel (paid, no watermark)'], ['/event/evt_02/invite', 'Invite · expired (archived)']]],
-    ['Planner Pro', [['/planner', 'Planner dashboard'], ['/event/evt_05/plan?p=decor', 'Decor · no theme yet'], ['/event/evt_05/reel', 'Reel · fewer than 5 photos']]],
+    ['Planner Pro', [['/planner', 'Planner dashboard'], ['/event/evt_05/decor', 'Decor · no theme yet'], ['/event/evt_05/reel', 'Reel · fewer than 5 photos']]],
     ['Account & global', [['/pricing', 'Pricing & plans'], ['/profile', 'Profile & settings'], ['/profile/delete', 'Delete account'], ['/404', '404 page'], ['/error', 'Error page']]]
   ];
   const SCENARIOS = [

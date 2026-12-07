@@ -268,7 +268,22 @@
     snacks: [{ name: 'Paneer tikka', tags: ['veg'] }, { name: 'Masala peanuts', tags: ['veg', 'vegan', 'nuts'] }, { name: 'Dahi puri', tags: ['veg', 'jain'] }],
     mains: [{ name: 'Dal makhani', tags: ['veg'] }, { name: 'Chicken biryani', tags: [] }, { name: 'Jeera rice', tags: ['veg', 'vegan', 'jain'] }],
     desserts: [{ name: 'Gulab jamun', tags: ['veg'] }, { name: 'Kaju katli', tags: ['veg', 'nuts', 'jain'] }],
-    drinks: [{ name: 'Nimbu soda', tags: ['veg', 'vegan', 'jain'] }, { name: 'Masala chai', tags: ['veg'] }]
+    mocktails: [{ name: 'Kokum fizz', tags: ['na', 'vegan'] }, { name: 'Nimbu soda', tags: ['na', 'vegan'] }],
+    bar: [{ name: 'Sangria', tags: ['alc'] }, { name: 'Craft beer', tags: ['alc'] }],
+    hot: [{ name: 'Masala chai', tags: ['na'] }, { name: 'Filter coffee', tags: ['na'] }]
+  };
+
+  /** Run-of-show starter, as minutes after the start time. */
+  const SCHEDULE_STARTER = {
+    wedding: [[0, 'Guests arrive · welcome drinks'], [45, 'Baraat & varmala'], [120, 'Pheras'], [180, 'Dinner opens'], [240, 'Sangeet performances'], [300, 'Dance floor opens'], [390, 'Vidaai']],
+    birthday: [[0, 'Guests arrive · welcome drinks'], [40, 'Icebreaker game'], [90, 'Dinner'], [150, 'Cake cutting & toast'], [180, 'Dance floor opens'], [270, 'Wrap up']],
+    party: [[0, 'Guests arrive'], [30, 'Snacks & drinks'], [90, 'Games'], [150, 'Dinner'], [210, 'Music & dancing'], [270, 'Wrap up']],
+    other: [[0, 'Guests arrive'], [45, 'Main moment'], [120, 'Food'], [210, 'Wrap up']]
+  };
+
+  const GIFT_STARTER = {
+    returns: [{ name: 'Mini mithai box', qty: 60, cost: 120 }, { name: 'Personalised diya', qty: 60, cost: 80 }],
+    received: [{ from: 'Kabir\'s parents', item: 'Silver dinner set', thanked: true }, { from: 'College gang', item: 'Weekend trip voucher', thanked: false }]
   };
 
   function checklistStarter(eventDate) {
@@ -315,5 +330,5 @@
 
   const LIMITS = { guests: 50, uploadsPerGuest: 30 };
 
-  window.MOCK = { build, THEMES, DECOR, GAMES, GAME_CATS, MENU_STARTER, checklistStarter, MUSIC, HASHTAGS, VENUES, PLANS, LIMITS, EMOJI };
+  window.MOCK = { build, THEMES, DECOR, GAMES, GAME_CATS, MENU_STARTER, SCHEDULE_STARTER, GIFT_STARTER, checklistStarter, MUSIC, HASHTAGS, VENUES, PLANS, LIMITS, EMOJI };
 })();

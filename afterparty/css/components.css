@@ -591,3 +591,13 @@ button.list-item:hover, a.list-item:hover { background: var(--surface-2); }
 @media (max-width: 520px) {
   .proto-toggle { top: auto; bottom: calc(var(--nav-h) + 90px); transform: none; padding: 10px 4px; font-size: 11px; opacity: .85; min-width: 26px; }
 }
+.seg .seg-link { flex: 1; min-height: 44px; display: grid; place-items: center; border-radius: var(--r-pill); color: var(--text-2); font-weight: 700; font-size: var(--fs-sm); text-decoration: none; }
+.seg .seg-link[aria-current="page"] { background: var(--surface); color: var(--text); box-shadow: var(--shadow-1); }
+[data-theme="dark"] .seg .seg-link[aria-current="page"] { background: var(--surface-3); }
+
+/* Hosted events: highlighted card with direct doors to planning and the after party */
+.event-card.hosting { box-shadow: 0 0 0 2px var(--brand), var(--shadow-1, 0 6px 20px rgba(0,0,0,.25)); }
+.event-card.hosting > .card-link { display: block; }
+.event-card.hosting:active { transform: none; }
+.event-card .host-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 0 16px 16px; }
+.event-card .host-actions .btn { width: 100%; padding-left: 8px; padding-right: 8px; white-space: nowrap; }

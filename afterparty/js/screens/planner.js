@@ -37,9 +37,9 @@
       return top + '<div class="pad stack">' + banner() +
         '<div class="row" style="gap:8px"><div class="stat"><b>' + list.length + '</b><span>client events</span></div><div class="stat"><b>' + soon.length + '</b><span>in next 30 days</span></div><div class="stat"><b>' + guests + '</b><span>guests total</span></div></div>' +
         (next ? '<div class="card tint"><p class="small muted bold">Next up</p><h3 class="mt-2">' + esc(next.name) + '</h3><p class="small muted">' + esc(next.clientName || '') + ' · ' + U.relDays(next.date) + ' · ' + U.fmtDate(next.date) + '</p>' +
-          '<div class="row mt-3"><a class="btn sm" href="#/event/' + next.id + '/plan">Open plan</a><a class="btn sm secondary" href="#/event/' + next.id + '/guests">Guests</a></div></div>' : '') +
+          '<div class="row mt-3"><a class="btn sm" href="#/event/' + next.id + '/schedule">Open plan</a><a class="btn sm secondary" href="#/event/' + next.id + '/guests">Guests</a></div></div>' : '') +
         '<h2 class="section-title" style="margin:16px 0 0">Client events <span class="count">' + list.length + '</span></h2>' +
-        (list.length ? list.map(e => '<a class="card card-link row" href="#/event/' + e.id + '/plan">' +
+        (list.length ? list.map(e => '<a class="card card-link row" href="#/event/' + e.id + '/schedule">' +
           '<div class="ph" style="--h1:' + e.cover.h1 + ';--h2:' + e.cover.h2 + ';width:56px;height:56px;border-radius:14px;flex:none;font-size:24px">' + e.cover.emoji + '</div>' +
           '<div class="grow" style="min-width:0"><b class="ellipsis" style="display:block">' + esc(e.name) + '</b><span class="small muted">' + esc(e.clientName || 'Client') + ' · ' + U.fmtDate(e.date) + '</span><br><span class="xs faint">' + e.guests.length + ' guests · ' + (e.checklist ? e.checklist.filter(t => t.done).length + '/' + e.checklist.length + ' tasks' : 'plan not started') + '</span></div>' + icon('chev', 'style="width:20px;height:20px;color:var(--text-3)"') + '</a>').join('')
           : UI.empty({ emoji: '📋', title: 'No client events yet', text: 'Add your first one to start planning.' })) +
