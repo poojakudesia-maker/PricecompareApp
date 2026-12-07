@@ -65,7 +65,7 @@
       date: new Date(now + 12 * D).setHours(19, 0, 0, 0), venue: { name: 'The Leela Palace', area: 'Udaipur' },
       theme: 'desi-glam', cover: { h1: 340, h2: 20, emoji: '💍' }, plan: 'free', archived: false,
       guests: guestList([1, 2, 3, 5, 7, 8, 9, 11, 13, 15, 17, 21], ['going', 'going', 'maybe', null, 'going', 'no', null, 'going', 'maybe', 'going', null, 'going']),
-      invite: { template: 'marigold', title: "Riya & Kabir are getting married!", message: 'Three days of haldi, dancing and too much food. Come celebrate with us in Udaipur 💛', sent: 0 },
+      invite: { template: 'marigold', title: "Riya & Kabir are getting married!", message: 'Three days of haldi, dancing and too much food. Come celebrate with us in Udaipur 💛', sent: 0, design: null },
       reveal: { enabled: false, at: null, changedAt: null },
       menu: null, timeline: [], checklist: null
     };
@@ -88,7 +88,7 @@
       theme: 'y2k', cover: { h1: 190, h2: 300, emoji: '🎂' }, plan: 'party', archived: true,
       guests: guestList([4, 6, 10, 14, 16, 18, 19, 20, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31],
         ['going', 'going', 'going', 'no', 'going', 'maybe']),
-      invite: { template: 'y2k', title: 'Aanya turns 25!', message: "Y2K fits only. Glitter mandatory.", sent: 18 },
+      invite: { template: 'y2k', title: 'Aanya turns 25!', message: "Y2K fits only. Glitter mandatory.", sent: 18, design: { source: 'ai', tpl: 'y2k', emoji: '🎂', name: 'Y2K sparkle', hue: 0 } },
       reveal: { enabled: true, at: now - 57 * D, changedAt: null },
       menu: null, timeline: [], checklist: null
     };
@@ -101,7 +101,7 @@
       date: now - 1.5 * H, venue: { name: "Zoya's terrace", area: 'Bandra West, Mumbai' },
       theme: 'bollywood', cover: { h1: 30, h2: 330, emoji: '🪔' }, plan: 'free', archived: false,
       guests: guestList([1, 2, 6, 8, 10, 12, 14, 16, 33, 34, 35, 36, 37, 38], ['going', 'going', 'maybe', 'going', null, 'no']).concat([{ id: 'u_me', rsvp: null, addedAt: now - 3 * D }]),
-      invite: { template: 'marigold', title: 'Diwali Night 🪔', message: 'Diyas, cards, mithai. Wear something sparkly!', sent: 15 },
+      invite: { template: 'marigold', title: 'Diwali Night 🪔', message: 'Diyas, cards, mithai. Wear something sparkly!', sent: 15, design: { source: 'ai', tpl: 'marigold', emoji: '🪔', name: 'Marigold glow', hue: 0 } },
       reveal: { enabled: false, at: null, changedAt: null },
       menu: null, timeline: [], checklist: null
     };
@@ -123,7 +123,7 @@
       date: now + 20 * D, venue: { name: 'Taj Lands End', area: 'Bandra, Mumbai' },
       theme: 'bollywood', cover: { h1: 300, h2: 350, emoji: '💃' }, plan: 'wedding', archived: false,
       guests: guestList([8, 3, 11, 19, 21, 39, 40], ['going', 'going', 'maybe']).concat([{ id: 'u_me', rsvp: 'going', addedAt: now - 6 * D }]),
-      invite: { template: 'neon', title: 'Sangeet Night', message: 'Practice your steps. We will be judging.', sent: 60 },
+      invite: { template: 'neon', title: 'Sangeet Night', message: 'Practice your steps. We will be judging.', sent: 60, design: { source: 'upload', sample: true, h1: 300, h2: 350, emoji: '💃', name: 'Uploaded design' } },
       reveal: { enabled: true, at: now + 21 * D, changedAt: null },
       menu: null, timeline: [], checklist: null
     };
@@ -134,7 +134,7 @@
       id: 'evt_05', type: 'wedding', name: 'Mehta–Shah Sangeet', hostId: 'u_me', clientName: 'Pooja Mehta',
       date: now + 34 * D, venue: null, theme: null, cover: { h1: 160, h2: 40, emoji: '🎶' }, plan: 'wedding', archived: false,
       guests: guestList([41, 42, 43, 44, 45, 46], ['going', null, 'maybe']),
-      invite: { template: 'minimal', title: 'Mehta–Shah Sangeet', message: 'Save the date!', sent: 0 },
+      invite: { template: 'minimal', title: 'Mehta–Shah Sangeet', message: 'Save the date!', sent: 0, design: null },
       reveal: { enabled: false, at: null, changedAt: null },
       menu: null, timeline: [], checklist: null, isClient: true
     };

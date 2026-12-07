@@ -45,6 +45,7 @@ State lives in one object (`Store.state`). Mock data is rebuilt from `MOCK.build
 | 5/9 | Album | `#/event/:id/album` |
 | 5/11 | Recap | `#/event/:id/recap` |
 | 5/12 | Plan (Menu / Games / Decor / Prep) | `#/event/:id/plan?p=menu\|games\|decor\|prep` |
+| 6 | Invite design: AI-generated or upload your own, with preview | `#/event/:id/invite/design` |
 | 6 | Invite builder + WhatsApp sheet + QR | `#/event/:id/invite` |
 | 7 | Guest join | `#/join/:id` |
 | 8 | Camera + gallery picker | `#/event/:id/camera` |
@@ -84,7 +85,7 @@ The controls panel has a one-click starting point for each.
 
 **Guests:** search, RSVP filters with counts, add manually, duplicate phone number, guest with no name (warning, then "Add without a name"), contacts permission denied / allowed, contacts already on the list are disabled, free-plan 50-guest limit (paywall with "add the first N only"), remove with confirm and undo.
 
-**Invite:** four templates, live preview, Share disabled until title and message are filled, WhatsApp-style chat picker, copy link, QR sheet, expired link on an archived event (with reactivate).
+**Invite:** a design must be chosen first (four AI designs with an optional vibe prompt and "make 4 new ones", or upload your own JPG/PNG with checks for non-images, HEIC and files over 10 MB, or a sample upload); every design is previewed before it's used; Share invite only appears once a design is chosen and disappears when the event starts (Start current event now in the controls shows this); live preview, Share disabled until title and message are filled, WhatsApp-style chat picker, copy link, QR sheet, expired link on an archived event (with reactivate).
 
 **Guest join:** event not found (404), expired link, already RSVPd (shows status, can change), not logged in (inline OTP, then continues the action), host previewing their own link.
 

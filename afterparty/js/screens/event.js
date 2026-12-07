@@ -86,6 +86,33 @@
     return '<div style="display:flex;height:10px;border-radius:6px;overflow:hidden;gap:2px" aria-hidden="true">' + seg(c.going, 'var(--mint)') + seg(c.maybe, 'var(--sun)') + seg(c.no, 'var(--danger)') + seg(c.none, 'var(--surface-3)') + '</div>';
   }
 
+  function inviteCard(evt) {
+    const d = evt.invite.design;
+    const archived = evt.archived;
+    const open = inviteSharingOpen(evt);
+    const pill = archived ? '<span class="pill no">Expired</span>' : !open ? '<span class="pill none">Closed</span>' : d ? '<span class="pill going">Ready</span>' : '<span class="pill maybe">Needs a design</span>';
+    let h = '<div class="card"><div class="row-between"><h3>Invite</h3>' + pill + '</div>';
+    if (archived) h += '<div class="banner danger mt-3">' + icon('alert') + '<span class="grow">This link expired when the event was archived. New guests can\'t join.</span></div>';
+    if (!d && open) {
+      return h + '<p class="small muted mt-2">Choose how your invite looks. You\'ll preview it before anything is shared.</p>' +
+        '<div class="opt-grid mt-3"><a class="opt" style="text-decoration:none" href="#/event/' + evt.id + '/invite/design?m=ai"><span class="e">✨</span><b>Design with AI</b><span class="xs muted">4 designs made for this event</span></a>' +
+        '<a class="opt" style="text-decoration:none" href="#/event/' + evt.id + '/invite/design?m=upload"><span class="e">🖼️</span><b>Upload my own</b><span class="xs muted">JPG or PNG from your phone</span></a></div></div>';
+    }
+    if (d) {
+      h += '<div class="row mt-3"><div class="tpl" style="width:64px;pointer-events:none;--mh:80px">' + InviteDesign.mini(d) + '</div><div class="grow"><b class="small">' + esc(d.source === 'ai' ? '✨ ' + d.name : 'Your uploaded design') + '</b><p class="xs muted">' + (evt.invite.sent ? 'Sent to ' + U.plural(evt.invite.sent, 'chat') : 'Not sent yet') + '</p>' +
+        (open ? '<a class="link-btn" style="padding-left:0" href="#/event/' + evt.id + '/invite/design">Change design</a>' : '') + '</div></div>';
+    }
+    if (open) {
+      h += '<div class="linkbox mt-3"><code>' + U.inviteLink(evt) + '</code><button class="icon-btn" data-action="ov-copy" data-id="' + evt.id + '" aria-label="Copy invite link">' + icon('copy') + '</button></div>' +
+        '<p class="xs muted mt-2">' + icon('clock', 'style="width:12px;height:12px;display:inline;vertical-align:-1px"') + ' You can share until the party starts (' + U.fmtDateTime(evt.date) + ').</p>' +
+        '<div class="row mt-3"><a class="btn grow" href="#/event/' + evt.id + '/invite">' + icon('whatsapp') + 'Share invite</a><button class="btn secondary" data-action="ov-qr" data-id="' + evt.id + '" aria-label="Show QR code">' + icon('qr') + 'QR</button></div>';
+    } else if (!archived) {
+      h += '<div class="banner warn mt-3">' + icon('clock') + '<span class="grow">Invites closed when the party started. Guests at the venue can still scan the QR to join the album.</span></div>' +
+        '<button class="btn secondary block mt-3" data-action="ov-qr" data-id="' + evt.id + '">' + icon('qr') + 'Show album QR</button>';
+    }
+    return h + '</div>';
+  }
+
   Tabs.overview = {
     render(evt) {
       const host = Store.isHost(evt);
@@ -107,13 +134,9 @@
           '</div><div class="dock"><a class="btn block" href="#/event/' + evt.id + '/album">' + icon('album') + 'Open the album</a></div>';
       }
 
-      const archived = evt.archived;
       const act = (evt.activity || []).slice(0, 4);
       return hero + '<div class="pad stack">' + countdownBlock(evt) +
-        '<div class="card"><div class="row-between"><h3>Invite link</h3>' + (archived ? '<span class="pill no">Expired</span>' : '<span class="pill going">Active</span>') + '</div>' +
-        (archived ? '<div class="banner danger mt-3">' + icon('alert') + '<span class="grow">This link expired when the event was archived. New guests can\'t join.</span></div>' : '') +
-        '<div class="linkbox mt-3"><code>' + U.inviteLink(evt) + '</code><button class="icon-btn" data-action="ov-copy" data-id="' + evt.id + '" aria-label="Copy invite link"' + (archived ? ' disabled' : '') + '>' + icon('copy') + '</button></div>' +
-        '<div class="row mt-3"><a class="btn grow" href="#/event/' + evt.id + '/invite">' + icon('whatsapp') + 'Share invite</a><button class="btn secondary" data-action="ov-qr" data-id="' + evt.id + '" aria-label="Show QR code">' + icon('qr') + 'QR</button></div></div>' +
+        inviteCard(evt) +
         '<div class="card"><div class="row-between mb-3"><h3>Guests</h3><a class="link-btn" href="#/event/' + evt.id + '/guests">Manage</a></div>' +
         (total ? rsvpBar(c, total) + '<div class="row mt-3" style="gap:8px">' +
           [['going', 'Going', c.going], ['maybe', 'Maybe', c.maybe], ['no', 'Not going', c.no], ['none', 'No reply', c.none]].map(([k, l, n]) => '<div class="stat"><b>' + n + '</b><span>' + l + '</span></div>').join('') + '</div>'

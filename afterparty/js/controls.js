@@ -3,7 +3,7 @@
   const esc = U.esc;
   const SCREENS = [
     ['Start', [['/', 'Splash'], ['/welcome', 'Onboarding cards'], ['/login', 'Phone login + OTP'], ['/home', 'Home · My events'], ['/create', 'Create event wizard']]],
-    ['Host · Riya & Kabir\'s Wedding', [['/event/evt_01/overview', 'Overview'], ['/event/evt_01/guests', 'Guests'], ['/event/evt_01/album', 'Album'], ['/event/evt_01/recap', 'Recap'], ['/event/evt_01/plan', 'Plan · Menu'], ['/event/evt_01/plan?p=games', 'Plan · Games'], ['/event/evt_01/plan?p=decor', 'Plan · Decor'], ['/event/evt_01/plan?p=prep', 'Plan · Prep checklist'], ['/event/evt_01/invite', 'Invite & share'], ['/event/evt_01/reel', 'Reel generator']]],
+    ['Host · Riya & Kabir\'s Wedding', [['/event/evt_01/overview', 'Overview'], ['/event/evt_01/guests', 'Guests'], ['/event/evt_01/album', 'Album'], ['/event/evt_01/recap', 'Recap'], ['/event/evt_01/plan', 'Plan · Menu'], ['/event/evt_01/plan?p=games', 'Plan · Games'], ['/event/evt_01/plan?p=decor', 'Plan · Decor'], ['/event/evt_01/plan?p=prep', 'Plan · Prep checklist'], ['/event/evt_01/invite/design', 'Invite design (AI / upload)'], ['/event/evt_01/invite', 'Invite & share'], ['/event/evt_01/reel', 'Reel generator']]],
     ['Guest · Diwali Night (live)', [['/join/evt_03', 'Guest join (no RSVP yet)'], ['/event/evt_03/album', 'Album'], ['/event/evt_03/camera', 'Camera'], ['/event/evt_03/uploads', 'Upload progress'], ['/event/evt_03/photo/ph_050', 'Photo viewer'], ['/event/evt_03/photo/ph_068', 'Viewer · broken photo'], ['/event/evt_03/recap', 'Recap']]],
     ['Guest · other links', [['/join/evt_04', 'Join · already RSVPd'], ['/event/evt_04/album', 'Album · reveal locked'], ['/join/evt_02', 'Join · expired link'], ['/join/nope', 'Join · event not found']]],
     ['Past · Aanya turns 25', [['/event/evt_02/recap', 'Recap'], ['/event/evt_02/reel', 'Reel (paid, no watermark)'], ['/event/evt_02/invite', 'Invite · expired (archived)']]],
@@ -50,6 +50,7 @@
       '<h3>Album viewer</h3>' + segBtns('viewAs', s.proto.viewAs, [['me', 'Host (Riya)'], ['guest', 'Guest (Ishita)']]) +
       '<h3>Planner Pro</h3>' + segBtns('planner', s.planner.status, [['trial', 'Trial 3d'], ['active', 'Active'], ['expired', 'Expired'], ['none', 'None']]) +
       '<h3>Session & look</h3>' + sw('loggedIn', s.session.loggedIn, 'Logged in') + segBtns('theme', s.theme, [['dark', '🌙 Dark'], ['light', '☀️ Light']]) +
+      '<button class="pbtn mt-2" data-ctl="start-now">Start current event now (closes invites)</button>' +
       '<div class="btn-row mt-2"><button class="pbtn" data-ctl="empty">New user (no events)</button><button class="pbtn" data-ctl="emptyAlbum">Empty album event</button></div>' +
       '<h3>Data</h3>' + sw('persist', s.proto.persist, 'Remember state (localStorage)') +
       '<button class="pbtn mt-2" data-ctl="reset" style="background:#FF6B3D;color:#1A0B05;border:0;font-weight:800">Reset demo data</button>' +
@@ -116,6 +117,10 @@
         });
         Router.go('/event/' + id + '/album'); break;
       }
+      case 'start-now':
+        if (!evt) return;
+        Store.set(() => { evt.date = Date.now() - 10 * 60e3; });
+        UI.toast(evt.name + ' has started. Invite sharing is closed.'); Router.refresh(); break;
       case 'persist': Store.set(st => { st.proto.persist = el.checked; }); break;
       case 'reset': Store.reset(); UI.toast('Demo data reset', { icon: 'refresh' }); break;
     }
